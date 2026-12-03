@@ -1,15 +1,33 @@
 ## How it works
 
-This project implements a custom 8-bit CPU designed in Verilog using a 16-bit instruction format and implemented using the SKY130 process.
-The CPU consists of eight 8-bit general-purpose registers, an Arithmetic Logic Unit (ALU), a control unit, an instruction decoder, a program counter, a 16-instruction ROM, and an 8 × 8-bit data memory (64 bits).
-The processor supports arithmetic, logical, shift, immediate loading, memory access (LOAD and STORE), and jump instructions.
-During operation, the program counter selects an instruction from ROM. The instruction decoder extracts the opcode and register addresses, while the control unit generates the necessary control signals. Operands are retrieved from the register file and processed by the ALU, or data is accessed from memory. Results are written back to the register file, and the program counter advances or jumps to another instruction.
-The design was synthesised and physically implemented using LibreLane and the SKY130 PDK, achieving approximately 83.08% standard-cell utilisation within a fixed 1×1 Tiny Tapeout tile.
+This project is a custom 8-bit CPU in Verilog, designed using the SKY130 process design kit (PDK) and the LibreLane ASIC design flow.
+
+The processor uses a 16-bit instruction format and consists of:
+
+Program counter (PC): Selects the next instruction and supports jump operations.
+Instruction ROM: Stores a 16-instruction program.
+Instruction decoder: Extracts the opcode, register addresses, immediate values, and jump addresses.
+Control unit: Generates the signals controlling register writes, memory operations, ALU functions, and program execution.
+Register file: Contains eight 8-bit general-purpose registers (R0–R7).
+Arithmetic Logic Unit (ALU): Supports arithmetic, bitwise logic, and shift operations.
+Data memory: Contains eight 8-bit memory locations, providing 64 bits of storage and supporting LOAD and STORE instructions.
+During operation, the program counter addresses the instruction ROM. The instruction decoder identifies the required operation, and the control unit generates the appropriate control signals. The CPU reads operands from its register file, performs the selected operation, and writes results back to the destination register where required. Memory instructions transfer data between the register file and data memory. Jump instructions modify the program counter to change the execution sequence.
+
+The design uses a Tiny Tapeout 1×1 tile. The RTL was synthesised and physically implemented using LibreLane and the SKY130 PDK.
 
 ## How to test
 
-Hold rst_n low for a few clock cycles, then raise it. The pin table in info.yaml says what each input and output does.
+The CPU executes its program from its internal instruction ROM.
+
+Provide a clock signal through the dedicated clk input.
+Assert reset by driving rst_n low, then release reset by driving it high.
+Observe the program counter on the eight dedicated output pins uo_out[7:0].
+Observe the ALU result on the eight bidirectional pins uio_out[7:0], configured as outputs.
+Apply successive clock cycles to execute the stored instructions.
+The program counter and ALU result can be inspected using a logic analyser, digital simulator, or suitable digital input hardware.
+
+The project includes RTL and gate-level simulation workflows. These provide a basis for verifying CPU operation, although additional instruction-level assertions are needed to comprehensively validate the processor.
 
 ## External hardware
 
-None.
+No external memory or peripheral hardware is required for the internal CPU program.

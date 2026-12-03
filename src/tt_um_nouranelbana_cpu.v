@@ -1,4 +1,3 @@
-
 `default_nettype none
 
 module tt_um_nouranelbana_cpu (
@@ -7,9 +6,9 @@ module tt_um_nouranelbana_cpu (
     input  wire [7:0] uio_in,
     output wire [7:0] uio_out,
     output wire [7:0] uio_oe,
-    input  wire       ena,
-    input  wire       clk,
-    input  wire       rst_n
+    input  wire ena,
+    input  wire clk,
+    input  wire rst_n
 );
 
     wire [7:0] pc_debug;
